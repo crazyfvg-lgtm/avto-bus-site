@@ -190,10 +190,11 @@ details{background:rgba(22,33,58,.55);-webkit-backdrop-filter:blur(12px);backdro
 .ctaband .btns{justify-content:center;display:flex;flex-wrap:wrap}
 .btn.big{min-height:58px;font-size:18px;padding:0 30px}
 .ctaband .micro{margin-top:14px!important;text-align:center}
-</style>
+@view-transition{navigation:auto}html{scroll-padding-top:76px}img{content-visibility:auto}.inst{margin:6px 4px 0}</style>
+<link rel="stylesheet" href="app.css">
 </head>
 <body>
-<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div><div class="prog" aria-hidden="true"></div>
+<div id="root"><div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div><div class="prog" aria-hidden="true"></div>
 <header><div class="w"><a class="logo" href="#top" aria-label="АВТО-БУС">АВТО<b>-</b>БУС</a>
 <nav class="nav" aria-label="Меню"><a href="#cats">Категорії</a><a href="#gallery">Магазин</a><a href="#map">Як доїхати</a><a href="#order">Як звернутися</a><a href="#faq">Питання</a><a href="#contacts">Контакти</a><a class="tel" data-ev="call_header" href="tel:+380661737648">📞 Дзвінок</a></nav></div></header>
 
@@ -321,48 +322,12 @@ details{background:rgba(22,33,58,.55);-webkit-backdrop-filter:blur(12px);backdro
 </section>
 </main>
 
-<footer><div class="w">© АВТО-БУС, Миколаїв. Наявність і ціни уточнюйте у менеджера.<br><button class="inst" id="inst" type="button">📲 Додати сайт на головний екран</button></div></footer>
+<footer><div class="w">© АВТО-БУС, Миколаїв. Наявність і ціни уточнюйте у менеджера.<br><button class="inst" id="inst" type="button">📲 Додати сайт на головний екран</button> <button class="inst" id="shr" type="button" style="display:none">↗ Поділитися сайтом</button></div></footer>
 <div class="mbar"><a class="t" data-ev="telegram_bar" href="https://t.me/avtobus_mk_bot?start=site">✈ Telegram</a><a class="c" data-ev="call_bar" href="tel:+380661737648">📞 Дзвінок</a><a class="m" data-ev="map_bar" href="https://www.google.com/maps/search/?api=1&query=%D0%9C%D0%B8%D0%BA%D0%BE%D0%BB%D0%B0%D1%97%D0%B2+%D0%B2%D1%83%D0%BB.+%D0%90%D1%80%D0%BA%D0%B0%D1%81%D1%96%D0%B2%D1%81%D1%8C%D0%BA%D0%B0+6">🗺</a></div>
 
-<dialog id="lb" aria-label="Фото"><div class="st"><button class="x" type="button" aria-label="Закрити">✕</button><button class="pv" type="button" aria-label="Назад">‹</button><img alt=""><button class="nx" type="button" aria-label="Далі">›</button><p class="cap"></p></div></dialog>
+<dialog id="lb" aria-label="Фото"><div class="st"><button class="x" type="button" aria-label="Закрити">✕</button><button class="pv" type="button" aria-label="Назад">‹</button><img alt=""><button class="nx" type="button" aria-label="Далі">›</button><p class="cap"></p></div></dialog></div>
 
-<script>
-(function(){
-var d=document,q=function(s,r){return Array.prototype.slice.call((r||d).querySelectorAll(s))};
-/* поява блоків при прокрутці */
-if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.08});q('.reveal').forEach(function(n){io.observe(n)})}else{q('.reveal').forEach(function(n){n.classList.add('in')})}
-/* галерея: повноекранний перегляд зі свайпом */
-var lb=d.getElementById('lb'),li=lb.querySelector('img'),lc=lb.querySelector('.cap'),btns=q('.gal .ph'),cur=0;
-function show(i){cur=(i+btns.length)%btns.length;var b=btns[cur];li.src=b.dataset.full;li.alt=b.getAttribute('aria-label')||'';lc.textContent=(cur+1)+' / '+btns.length+' — '+(b.getAttribute('aria-label')||'')}
-btns.forEach(function(b,i){b.addEventListener('click',function(){show(i);if(lb.showModal)lb.showModal();else lb.setAttribute('open','')})});
-lb.querySelector('.x').onclick=function(){lb.close()};lb.querySelector('.pv').onclick=function(){show(cur-1)};lb.querySelector('.nx').onclick=function(){show(cur+1)};
-lb.addEventListener('click',function(e){if(e.target===lb||e.target.classList.contains('st'))lb.close()});
-d.addEventListener('keydown',function(e){if(!lb.open)return;if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
-var sx=0;li.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});li.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>45)show(cur+(dx<0?1:-1))});
 
-/* ефекти v4 */
-var fine=matchMedia('(pointer:fine)').matches,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-q('.reveal').forEach(function(s){q('.card,.gal figure,details',s).forEach(function(c,i){c.style.setProperty('--i',Math.min(i,9))})});
-if(!calm){q('[data-count]').forEach(function(n){var to=+n.dataset.count,done=0;var o=new IntersectionObserver(function(e){if(e[0].isIntersecting&&!done){done=1;var t0=performance.now();(function f(t){var p=Math.min((t-t0)/1400,1);n.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)}});o.observe(n)})}
-if(fine&&!calm){
- q('.card').forEach(function(c){c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')})});
- var hi=q('.hero-img')[0];if(hi){var im=hi.querySelector('img');hi.addEventListener('pointermove',function(e){var r=hi.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;im.style.setProperty('--ry',(x*12)+'deg');im.style.setProperty('--rx',(-y*10)+'deg')});hi.addEventListener('pointerleave',function(){im.style.setProperty('--rx','0deg');im.style.setProperty('--ry','0deg')})}
-}
-if(!(window.CSS&&CSS.supports('animation-timeline','scroll()'))){var pg=q('.prog')[0];addEventListener('scroll',function(){var h=d.documentElement;pg.style.transform='scaleX('+(h.scrollTop/(h.scrollHeight-h.clientHeight||1))+')'},{passive:true})}
-
-/* швидкий підбір → Telegram з маркою та VIN */
-var qf=d.getElementById('qf');if(qf){qf.addEventListener('submit',function(e){e.preventDefault();var b=qf.brand.value,v=qf.vin.value.replace(/\s|-/g,'').toUpperCase(),er=d.getElementById('qerr');
-if(v&&!/^[A-HJ-NPR-Z0-9]{17}$/.test(v)){er.textContent='VIN має бути 17 символів: латиниця й цифри (без I, O, Q). Або залиште поле порожнім.';qf.vin.focus();return}
-er.textContent='';if(window.gtag)gtag('event','quick_form');if(window.fbq)fbq('trackCustom','quick_form');
-location.href='https://t.me/avtobus_mk_bot?start=q_'+b+'_'+(v||'0')})}
-/* події для аналітики */
-q('[data-ev]').forEach(function(a){a.addEventListener('click',function(){var n=a.getAttribute('data-ev');if(window.gtag)gtag('event',n);if(window.fbq)fbq('trackCustom',n)})});
-/* встановлення як застосунок */
-var ip,bt=d.getElementById('inst');window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();ip=e;bt.style.display='inline-block'});
-bt.onclick=function(){if(ip){ip.prompt();ip=null;bt.style.display='none'}};
-/* офлайн-режим */
-if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){navigator.serviceWorker.register('sw.js').catch(function(){})}
-})();
-</script>
+<script type="module" src="app.js"></script>
 </body>
 </html>
