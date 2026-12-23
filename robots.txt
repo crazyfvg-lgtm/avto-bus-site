@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://avto-bus.com.ua/sitemap.xml
