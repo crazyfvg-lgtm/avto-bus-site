@@ -1,0 +1,11 @@
+BEGIN:VCARD
+VERSION:3.0
+N:запчастини;АВТО-БУС;;;
+FN:АВТО-БУС запчастини
+ORG:АВТО-БУС
+TEL;TYPE=CELL,VOICE:+380661737648
+EMAIL:avtobuss2020@gmail.com
+URL:https://avto-bus.com.ua
+ADR;TYPE=WORK:;;вул. Аркасівська\, 6;Миколаїв;;;Україна
+NOTE:Пн–Пт 08:30–17:00\, Сб 09:00–15:00
+END:VCARD
