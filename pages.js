@@ -49,5 +49,7 @@
         d.className = 'pf done'; d.setAttribute('role', 'status'); h.textContent = '✓ ' + T.ok; s.textContent = isOpen() ? T.okOn : T.off; o.textContent = T.our; o.appendChild(telLink()); d.append(h, s, o); f.replaceWith(d);
       }).catch(function () { b.disabled = false; draw(); err.textContent = T.fail; err.appendChild(telLink()); }).then(function () { clearTimeout(t); });
   });
+  var to = document.getElementById('tonum');
+  if (to) to.addEventListener('click', function (e) { e.preventDefault(); if (f.isConnected) i.focus({ preventScroll: true }); (f.isConnected ? f : document.querySelector('.pf')).scrollIntoView({ block: 'center' }); });
   b.disabled = false; draw();
 })();
